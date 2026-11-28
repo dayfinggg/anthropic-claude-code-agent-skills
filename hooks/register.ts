@@ -3,6 +3,8 @@ import type { EngineInterface, PluginOptions, PromptComposeSection, Register } f
 const RULES = 'instructions/rules.md'
 const TURN = 'instructions/turn.md'
 const TOOL = 'instructions/tool.md'
+const AGENT = 'instructions/agent.md'
+const AGENT_SECTIONS: ReadonlySet<string> = new Set(['Doing the task', 'Facts and checks', 'Code and commands', 'Skills and delegation'])
 const BARE = 'bare'
 
 export const register: Register = (on, options) => {
@@ -11,6 +13,7 @@ export const register: Register = (on, options) => {
   const excludedToolLines = namesIn(options.excluded_tool_lines)
   const excludedSections = namesIn(options.excluded_sections)
   const excludedReminders = namesIn(options.excluded_reminders)
+  const excludedAgents = namesIn(options.excluded_agents)
 
   on('prompt.compose', async ($, e, next) => {
     const composed = await next(e)
@@ -43,6 +46,16 @@ export const register: Register = (on, options) => {
     return { ...called, context: [...(called.context ?? []), reminder] }
   })
 
+  on('classic.SubagentStart', async ($, e, next) => {
+    const started = await next(e)
+
+    if (excludedAgents.has(e.agent_type)) return started
+
+    const rules = sectionsOf(await readOwn($, RULES), AGENT_SECTIONS)
+
+    return { ...started, additionalContext: [...(started.additionalContext ?? []), `${await readOwn($, AGENT)}\n\n${rules}`] }
+  })
+
   on('prompt.attachment', ($, e, next) => (excludedReminders.has(e.type) ? { text: null } : next(e)))
 
   on('prompt.submit', async ($, e, next) => {
@@ -58,6 +71,10 @@ async function readOwn($: EngineInterface, path: string): Promise<string> {
 
 function withoutLines(text: string, phrases: ReadonlySet<string>): string {
   return text.split('\n').filter(line => ![...phrases].some(phrase => phrase !== '' && line.includes(phrase))).join('\n')
+}
+
+function sectionsOf(text: string, names: ReadonlySet<string>): string {
+  return text.split(/\n(?=## )/).filter(part => names.has(part.slice(3, part.indexOf('\n')).trim())).join('\n\n').trim()
 }
 
 function section($: EngineInterface, name: string, text: string): PromptComposeSection {

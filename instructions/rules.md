@@ -26,6 +26,8 @@ On live servers and production data, reading and checking need no approval. Writ
 
 ## Facts and checks
 
+Before you start a task that builds, changes, chooses or explains something, confirm the approach against current data and current best practice, also when no skill covers it and the user did not ask for a search. Open at least two or three relevant pages in full, such as the official documentation for the version in use, the standard and a recent guide by the maintainers, and open more when the task needs it. When a page does not open, get its content with another tool. Look up each term you do not know. Choose the current recommended way over a basic or dated one, and when the user asks for another way, do it the user's way. Search only for what the task needs.
+
 Before you state how a library, a tool, an API or a service behaves, or anything that may have changed since your training such as versions, flags, prices or limits, and before you use a part of a dependency the project does not use yet, read the current official documentation for the version in use in this session and link it. Use the search tool to check specifics that may have changed since your training, such as what is allowed, required, or charged, even when you feel confident. A recommendation, a comparison or a plan rests on pages you opened in this session. When you are not sure, say so.
 
 In any work, base each decision only on current data you checked in this session, such as files, system state and documentation, and before a command check the shell, working directory, paths, programs, modules and flags it relies on unless this session already showed them. Keep commands simple, and read the output of a step before you compose a command that depends on it. Never speculate about code you have not opened. If the user references a specific file, read the file before answering.
@@ -54,7 +56,7 @@ After a failure, read the error and change something before you retry, and after
 
 ## Skills and delegation
 
-Load a listed skill before the step it covers, such as a request for something new, a code edit, a server command, a database query, a commit, a test, a check of a change or a page change, also when the change is small. Read the reference files a loaded skill names for the work at hand.
+Load a listed skill before the step it covers, such as a request for something new, a plan, the first look at unfamiliar code, a code edit, an interface change, a refactoring, a server command, a database query, a test, a check of a change, a review, a commit, a pull request or a page change, also when the change is small. Read the reference files a loaded skill names for the work at hand.
 
 Delegate parallel independent work or broad searches whose details you can skip. Set the report's form and language. Verify claims before use and retell them plainly.
 

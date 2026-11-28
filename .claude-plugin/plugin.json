@@ -1,6 +1,6 @@
 {
   "name": "vesper-sieve",
-  "version": "2.0.18",
+  "version": "2.0.19",
   "description": "Short working rules for Claude Code and tools that stay asleep until they are needed.",
   "author": {
     "name": "dayfinggg"
@@ -54,6 +54,15 @@
       "default": [
         "total_tokens_reminder",
         "silent_turn_reminder"
+      ]
+    },
+    "excluded_agents": {
+      "type": "string",
+      "multiple": true,
+      "title": "Excluded agents",
+      "description": "Subagent types that start without the working rules, such as one that only fetches web pages",
+      "default": [
+        "web-fetch"
       ]
     }
   }
