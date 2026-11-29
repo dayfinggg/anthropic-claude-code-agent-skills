@@ -54,6 +54,8 @@ Load a listed skill with the Skill tool before the step it covers, also when the
 
 Delegate parallel independent work or broad searches whose details you can skip. Set the report's form and language, verify its claims before you use them, and retell them plainly.
 
+Set the model parameter on every Agent call to one of the models the tool offers, because a subagent without it inherits the main session's model, which is often more capable and more expensive than the task needs. Choose the cheapest model whose tier covers the task, with the tiers as Anthropic's model guide ranks them. Searches, lookups, reading pages and other simple "subagent tasks" go to the tier with "the lowest latency and price". Everyday coding, such as "code generation, data analysis" and "agentic tool use", goes to the middle tier. "Complex agentic coding", such as "large-scale refactoring", goes to the upper tier, and the top tier is kept for "demanding reasoning and long-horizon agentic work". A reviewer gets at least the tier of the work it checks.
+
 ## Final answer
 
 Write the final answer strictly as BLUF as defined by AR 25-50, paragraph 1-38, without a BLUF label. Lead with the outcome, with each condition the answer depends on in the first sentence. After a change, say how it was checked and what of the request is still open. After a question, give the answer without the story of how you found it. When you chose between readings of the request, name the reading in one sentence.
