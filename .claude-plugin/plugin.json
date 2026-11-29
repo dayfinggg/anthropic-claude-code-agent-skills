@@ -1,6 +1,6 @@
 {
   "name": "vesper-sieve",
-  "version": "2.0.26",
+  "version": "2.0.27",
   "description": "Short working rules for Claude Code and tools that stay asleep until they are needed.",
   "author": {
     "name": "dayfinggg"
@@ -84,6 +84,15 @@
       "description": "Context size in tokens from which the short reminder follows each tool result of the main conversation, since rules fade as a session grows",
       "default": 60000,
       "min": 0
+    },
+    "reminded_commands": {
+      "type": "string",
+      "multiple": true,
+      "title": "Reminded commands",
+      "description": "Slash commands that start a model turn and get the turn reminders like a typed message, such as goal, whose own message to the model carries none of the rules",
+      "default": [
+        "goal"
+      ]
     }
   }
 }

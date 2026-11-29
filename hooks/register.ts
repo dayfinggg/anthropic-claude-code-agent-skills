@@ -27,6 +27,7 @@ export const register: Register = (on, options) => {
   const excludedReminders = namesIn(options.excluded_reminders)
   const excludedAgents = namesIn(options.excluded_agents)
   const describedSkills = namesIn(options.described_skills)
+  const remindedCommands = namesIn(options.reminded_commands)
   const toolReminderMinTokens = numberIn(options.tool_reminder_min_tokens)
 
   on('prompt.compose', async ($, e, next) => {
@@ -86,7 +87,9 @@ export const register: Register = (on, options) => {
   })
 
   on('prompt.submit', async ($, e, next) => {
-    if ((e.turnId !== undefined && !e.wait) || e.command !== undefined || e.isMeta === true) return next(e)
+    const isSkippedCommand = e.command !== undefined && !remindedCommands.has(e.command.name)
+
+    if ((e.turnId !== undefined && !e.wait) || isSkippedCommand || e.isMeta === true) return next(e)
 
     return next({ ...e, context: [...(e.context ?? []), await readOwn($, TURN), await languageReminder($)] })
   })
