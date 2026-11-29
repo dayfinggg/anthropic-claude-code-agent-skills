@@ -1,6 +1,6 @@
 {
   "name": "vesper-sieve",
-  "version": "2.0.20",
+  "version": "2.0.21",
   "description": "Short working rules for Claude Code and tools that stay asleep until they are needed.",
   "author": {
     "name": "dayfinggg"
@@ -17,7 +17,9 @@
         "Workflow",
         "ScheduleWakeup",
         "ListAgents",
-        "ReportFindings"
+        "ReportFindings",
+        "Grep",
+        "AskUserQuestion"
       ]
     },
     "loaded_tools": {
@@ -33,8 +35,11 @@
       "type": "string",
       "multiple": true,
       "title": "Excluded sections",
-      "description": "Sections of the Claude Code system prompt that the plugin leaves out",
-      "default": []
+      "description": "Sections of the Claude Code system prompt that the plugin leaves out, by id, or as id@model to leave a section out only for models whose id holds that text",
+      "default": [
+        "act_dont_rederive",
+        "heron_brook@claude-haiku"
+      ]
     },
     "excluded_tool_lines": {
       "type": "string",
@@ -53,7 +58,8 @@
       "description": "Kinds of reminders that Claude Code injects for the model and the plugin leaves out",
       "default": [
         "total_tokens_reminder",
-        "silent_turn_reminder"
+        "silent_turn_reminder",
+        "auto_mode"
       ]
     },
     "excluded_agents": {
@@ -64,6 +70,20 @@
       "default": [
         "web-fetch"
       ]
+    },
+    "described_skills": {
+      "type": "string",
+      "multiple": true,
+      "title": "Described skills",
+      "description": "Skills from other sources that keep their description in the skill listing, while the plugin lists every other skill that is not its own by name only",
+      "default": []
+    },
+    "tool_reminder_min_tokens": {
+      "type": "number",
+      "title": "Tool reminder threshold",
+      "description": "Context size in tokens from which the short reminder follows each tool result of the main conversation, since rules fade as a session grows",
+      "default": 60000,
+      "min": 0
     }
   }
 }
