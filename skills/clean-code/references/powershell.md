@@ -4,7 +4,7 @@ Check the edition with `$PSVersionTable.PSVersion`. Windows PowerShell 5.1 has n
 
 ## Pitfalls
 
-- Errors do not stop a script by default. Set `$ErrorActionPreference = 'Stop'` at the top, and add `Set-StrictMode -Version Latest` so that a misspelled variable is an error.
+- Errors do not stop a script by default. Set `$ErrorActionPreference = 'Stop'` at the top, and add `Set-StrictMode -Version 3.0` so that a misspelled variable is an error. Pin the version, because the meaning of `Latest` changes between releases.
 - `try` and `catch` see only terminating errors. Add `-ErrorAction Stop` to a cmdlet whose error must reach the `catch`, and handle or rethrow in every `catch` block.
 - A native program raises no error when it fails. Check `$LASTEXITCODE` after each call, or in PowerShell 7.4 and later set `$PSNativeCommandUseErrorActionPreference = $true` so a non-zero exit code follows the error preference.
 - Everything a function writes to the output stream is part of its return value. Assign unwanted output, such as a stray expression or a method's return value, to `$null`.
@@ -13,6 +13,7 @@ Check the edition with `$PSVersionTable.PSVersion`. Windows PowerShell 5.1 has n
 - Call a command with the call operator `&` and an array of arguments in place of `Invoke-Expression`.
 - Return data with `Write-Output` and report progress with `Write-Verbose`, keeping `Write-Host` for display only.
 - Take passwords as a `PSCredential` or a `SecureString`, never as plain text.
+- Pass `-Encoding` to every cmdlet that reads or writes text. Windows PowerShell 5.1 writes UTF-16LE with `Out-File` and `>`, and reads a UTF-8 script without a BOM as the ANSI code page, while PowerShell 7 defaults to UTF-8 without a BOM.
 - Pick your own names in place of automatic variables such as `$HOME`, `$PWD`, `$Host`, `$Error`, `$args` or `$input`, because assigning them fails or changes what later commands see.
 
 ## Functions
@@ -21,4 +22,4 @@ Name a function with an approved verb from `Get-Verb` and a singular noun, as in
 
 ## Tools
 
-Run `Invoke-ScriptAnalyzer` from the `PSScriptAnalyzer` module and fix what it reports, and run the tests with `Invoke-Pester` when the project has them.
+Run `Invoke-ScriptAnalyzer` from the `PSScriptAnalyzer` module and fix what it reports, and for a script that must run on 5.1 enable its `PSUseCompatibleSyntax` rule, which is off by default. Run the tests with `Invoke-Pester` when the project has them, and check mocks with `Should -Invoke`, because Pester 6 removed `Assert-MockCalled`.

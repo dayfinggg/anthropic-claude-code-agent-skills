@@ -8,10 +8,12 @@ Choose the dialect and name it in the first line. `#!/usr/bin/env bash` allows a
 - Hold a list of arguments in an array and expand it as `"${args[@]}"`. A list held in a string breaks on the first file name with a space.
 - `set -euo pipefail` misses failures inside an `if` or `while` test, on the left side of `&&` or `||`, and in functions called from such a place. Check the commands that matter explicitly, as in `cmd || { echo "cmd failed" >&2; exit 1; }`.
 - `local name=$(cmd)` hides the exit status of `cmd`, because `local` itself succeeds. Declare on one line and assign on the next.
+- A command substitution does not inherit `set -e` in Bash. Add `shopt -s inherit_errexit` next to `set -euo pipefail`.
 - `cmd | while read -r line` runs the loop in a subshell, so its variables are gone after the loop. Feed it with `done < <(cmd)` or read into an array with `readarray -t`.
 - Read lines with `while IFS= read -r line`, because without `-r` the shell eats backslashes.
 - Write `./*` in place of `*`, so a file name that starts with a dash is not read as an option.
-- Iterate files with a glob or with `find ... -print0` and `read -d ''` in place of parsing `ls`, and build commands as arrays in place of `eval`.
+- Iterate files with a glob or with `while IFS= read -r -d '' file; do ...; done < <(find ... -print0)` in place of parsing `ls`, and build commands as arrays in place of `eval`.
+- Write `rm -rf "${dir:?}/"*`, so an empty or unset variable stops the script in place of deleting from the root.
 - Create temporary files with `mktemp` and remove them in a `trap cleanup EXIT`.
 - Print data with `printf '%s\n' "$value"`, because `echo` treats some values as options, and send errors to standard error with `>&2`.
 
@@ -21,4 +23,4 @@ Put the logic in functions and call `main "$@"` on the last line. Declare functi
 
 ## Tools
 
-Run `shellcheck` on every script and fix what it reports, format with `shfmt`, and check that a script parses with `bash -n`.
+Run `shellcheck` on every script with `--enable=check-extra-masked-returns,check-set-e-suppressed` and fix what it reports, and format with `shfmt`, using `shfmt -d` in CI to fail on a formatting diff.
