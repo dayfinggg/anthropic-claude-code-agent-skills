@@ -4,6 +4,12 @@ const RULES = 'instructions/rules.md'
 const TURN = 'instructions/turn.md'
 const TOOL = 'instructions/tool.md'
 const AGENT = 'instructions/agent.md'
+const AGENT_CALL = 'instructions/agent-call.md'
+const PAGE_FETCH = 'instructions/page-fetch.md'
+const AGENT_TOOLS: ReadonlySet<string> = new Set(['Agent', 'Task'])
+const SHELL_TOOLS: ReadonlySet<string> = new Set(['Bash', 'PowerShell'])
+const FORK = 'fork'
+const URL_FETCH = /\b(curl|wget|Invoke-WebRequest|Invoke-RestMethod|iwr|irm)\b[^\n]*https?:\/\//i
 const AGENT_SECTIONS: ReadonlySet<string> = new Set(['Doing the task', 'Facts and checks', 'Code and commands', 'Skills and delegation'])
 const BARE = 'bare'
 const SKILL_LISTING = 'skill_listing'
@@ -40,13 +46,19 @@ export const register: Register = (on, options) => {
   })
 
   on('tool.call', async ($, e, next) => {
+    if (isAgentCallWithoutModel(e, excludedAgents)) return { deny: await readOwn($, AGENT_CALL) }
     if (e.agentId !== undefined) return next(e)
 
     const called = await next(e)
 
-    if (called.deny !== undefined || !(await isContextAtLeast($, toolReminderMinTokens))) return called
+    if (called.deny !== undefined) return called
 
-    return { ...called, context: [...(called.context ?? []), await readOwn($, TOOL)] }
+    const reminders = [
+      ...(fetchesUrlFromShell(e) ? [await readOwn($, PAGE_FETCH)] : []),
+      ...((await isContextAtLeast($, toolReminderMinTokens)) ? [await readOwn($, TOOL)] : []),
+    ]
+
+    return reminders.length === 0 ? called : { ...called, context: [...(called.context ?? []), ...reminders] }
   })
 
   on('classic.SubagentStart', async ($, e, next) => {
@@ -77,6 +89,26 @@ export const register: Register = (on, options) => {
 
 async function readOwn($: EngineInterface, path: string): Promise<string> {
   return (await $.fs.read(`${$.plugin.root}/${path}`)).trim()
+}
+
+function isAgentCallWithoutModel(call: object, exemptTypes: ReadonlySet<string>): boolean {
+  const tool = fieldOf(call, 'tool')
+  const type = fieldOf(call, 'subagent_type')
+
+  if (typeof tool !== 'string' || !AGENT_TOOLS.has(tool) || typeof fieldOf(call, 'model') === 'string') return false
+
+  return !(typeof type === 'string' && (type === FORK || exemptTypes.has(type)))
+}
+
+function fetchesUrlFromShell(call: object): boolean {
+  const tool = fieldOf(call, 'tool')
+  const command = fieldOf(call, 'command')
+
+  return typeof tool === 'string' && SHELL_TOOLS.has(tool) && typeof command === 'string' && URL_FETCH.test(command)
+}
+
+function fieldOf(value: object, key: string): unknown {
+  return Reflect.get(value, key)
 }
 
 async function isContextAtLeast($: EngineInterface, minTokens: number): Promise<boolean> {

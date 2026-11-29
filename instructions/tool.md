@@ -1,1 +1,1 @@
-Load the skill for the next step before it, and after a change load verifying-work and reviewing-changes before the final answer. Write notes and the final answer in the session language. Keep the final answer to BLUF prose paragraphs, at most five sentences and about 70 words unless the user asked for more, in keyboard punctuation only and without a list, agreement, praise or metadiscourse.
+Keep to the rules in your system prompt as the session grows, the section Language for notes, Skills and delegation for the next step and Final answer for the answer.
