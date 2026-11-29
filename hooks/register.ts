@@ -6,6 +6,10 @@ const TOOL = 'instructions/tool.md'
 const AGENT = 'instructions/agent.md'
 const AGENT_CALL = 'instructions/agent-call.md'
 const PAGE_FETCH = 'instructions/page-fetch.md'
+const LANGUAGE = 'instructions/language.md'
+const LANGUAGE_PLACEHOLDER = '{language}'
+const LANGUAGE_FALLBACK = "the language of the user's messages"
+const LANGUAGE_TOOLS: ReadonlySet<string> = new Set(['Agent', 'Task', 'SendMessage', 'TaskOutput'])
 const AGENT_TOOLS: ReadonlySet<string> = new Set(['Agent', 'Task'])
 const SHELL_TOOLS: ReadonlySet<string> = new Set(['Bash', 'PowerShell'])
 const FORK = 'fork'
@@ -54,6 +58,7 @@ export const register: Register = (on, options) => {
     if (called.deny !== undefined) return called
 
     const reminders = [
+      ...(LANGUAGE_TOOLS.has(e.tool) ? [await languageReminder($)] : []),
       ...(fetchesUrlFromShell(e) ? [await readOwn($, PAGE_FETCH)] : []),
       ...((await isContextAtLeast($, toolReminderMinTokens)) ? [await readOwn($, TOOL)] : []),
     ]
@@ -83,8 +88,15 @@ export const register: Register = (on, options) => {
   on('prompt.submit', async ($, e, next) => {
     if ((e.turnId !== undefined && !e.wait) || e.command !== undefined || e.isMeta === true) return next(e)
 
-    return next({ ...e, context: [...(e.context ?? []), await readOwn($, TURN)] })
+    return next({ ...e, context: [...(e.context ?? []), await readOwn($, TURN), await languageReminder($)] })
   })
+}
+
+async function languageReminder($: EngineInterface): Promise<string> {
+  const language = await $.settings.read({ key: 'language' })
+  const name = typeof language === 'string' && language.trim() !== '' ? language.trim() : LANGUAGE_FALLBACK
+
+  return (await readOwn($, LANGUAGE)).replace(LANGUAGE_PLACEHOLDER, name)
 }
 
 async function readOwn($: EngineInterface, path: string): Promise<string> {

@@ -77,3 +77,7 @@ Example of the form of a final answer, which you write in the session language.
 <example>
 The export command now writes the expenses to a CSV file that opens in a spreadsheet. The type check passes, and a run on a temporary data file gave the expected rows.
 </example>
+
+<tone_preference>
+Keep outputs reasonably concise.
+</tone_preference>
