@@ -2,7 +2,7 @@
 
 ## Plans
 
-`EXPLAIN (ANALYZE, BUFFERS)` runs the statement and shows actual rows, time and buffers per node, so wrap a write in `BEGIN` and `ROLLBACK`. Compare estimated with actual rows first, because a large gap means stale statistics. Look for `Seq Scan` on a large table, `Sort Method: external merge`, a hash with more than one batch and high `loops` on the inner side of a nested loop. Run twice to separate a cold cache from a warm one.
+`EXPLAIN (ANALYZE, BUFFERS)` runs the statement and shows actual rows, time and buffers per node, so wrap a write in `BEGIN` and `ROLLBACK`, and on a live database get the go-ahead for it first. Compare estimated with actual rows first, because a large gap means stale statistics. Look for `Seq Scan` on a large table, `Sort Method: external merge`, a hash with more than one batch and high `loops` on the inner side of a nested loop. Run twice to separate a cold cache from a warm one.
 
 ## Finding slow statements
 
@@ -14,7 +14,7 @@ A multi-column B-tree narrows the scan by equality on its leading columns and th
 
 ## Locks and schema changes
 
-`ALTER TABLE` takes an `ACCESS EXCLUSIVE` lock unless the manual says otherwise for that form, so run `SET lock_timeout = '5s'` first and retry on failure. A column with a constant default changes only the catalogue, and a volatile default such as `clock_timestamp()` rewrites the table. `CREATE INDEX CONCURRENTLY` keeps writes running, cannot run in a transaction block, and leaves an invalid index on failure that you drop before retrying. Add foreign keys and checks `NOT VALID`, then `VALIDATE CONSTRAINT`. `SET NOT NULL` skips its scan when a validated check already rules out nulls.
+`ALTER TABLE` takes an `ACCESS EXCLUSIVE` lock unless the manual says otherwise for that form, so run `SET lock_timeout = '5s'` first and retry when the lock timed out. A column with a constant default changes only the catalogue, and a volatile default such as `clock_timestamp()` rewrites the table. `CREATE INDEX CONCURRENTLY` keeps writes running, cannot run in a transaction block, and leaves an invalid index on failure that you drop before retrying. Add foreign keys and checks `NOT VALID`, then `VALIDATE CONSTRAINT`. `SET NOT NULL` skips its scan when a validated check already rules out nulls.
 
 ## Transactions
 

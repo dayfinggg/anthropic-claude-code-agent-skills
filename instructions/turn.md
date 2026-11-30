@@ -1,1 +1,0 @@
-Apply the rules in your system prompt to this turn, the sections Language, While working, Facts and checks, Skills and delegation and Final answer among them, and check the final answer against the section Final answer before you send it.

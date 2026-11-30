@@ -1,9 +1,9 @@
 {
   "name": "vesper-sieve",
-  "version": "2.0.27",
-  "description": "Short working rules for Claude Code and tools that stay asleep until they are needed.",
+  "version": "3.0.0",
+  "description": "Working rules for Claude Code, seventeen skills for the steps of coding work, and tools that stay asleep until they are needed.",
   "author": {
-    "name": "dayfinggg"
+    "name": "vesper-sieve"
   },
   "userConfig": {
     "deferred_tools": {
@@ -77,22 +77,6 @@
       "title": "Described skills",
       "description": "Skills from other sources that keep their description in the skill listing, while the plugin lists every other skill that is not its own by name only",
       "default": []
-    },
-    "tool_reminder_min_tokens": {
-      "type": "number",
-      "title": "Tool reminder threshold",
-      "description": "Context size in tokens from which the short reminder follows each tool result of the main conversation, since rules fade as a session grows",
-      "default": 60000,
-      "min": 0
-    },
-    "reminded_commands": {
-      "type": "string",
-      "multiple": true,
-      "title": "Reminded commands",
-      "description": "Slash commands that start a model turn and get the turn reminders like a typed message, such as goal, whose own message to the model carries none of the rules",
-      "default": [
-        "goal"
-      ]
     }
   }
 }

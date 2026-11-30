@@ -12,6 +12,8 @@ Run ssh without prompts and with limits, as in `ssh -o BatchMode=yes -o ConnectT
 
 Use the access the user gave or pointed to, such as a host alias, a key or a wrapper script. Ask before using a credential you found elsewhere in the workspace.
 
+Before you report that a host, a log or a database is out of reach, look in the project's documents and configuration for the route, such as an alias, a helper script for elevated reads, a container mapping or a connected server, and try it.
+
 ## Before and during a change
 
 Read the configuration, the service status and its recent logs first, and before a production write confirm the account, the environment and the exact target with a read-only check. Find the way back, the command or earlier release that restores the previous state, and name it to the user. Preview with `terraform plan`, `kubectl diff`, `docker compose --dry-run up` or a `--dry-run` or `-WhatIf` option, noting that `docker compose config` only resolves the file. Test a config before reloading, as with `nginx -t`, `systemd-analyze verify` or `sshd -t`.

@@ -1,18 +1,20 @@
 ---
 name: git-workflow
 description: Gives safe steps and commands for commits, branches, undoing changes and pull requests in Git. Use when the user asks to commit, push, branch, merge, rebase, cherry-pick, revert, undo, reset, amend, stash or force push, to open a pull request, or to split mixed changes into separate commits.
-when_to_use: Load before the first Git command that changes the index, the working tree, branches or history, and before opening a pull request.
+when_to_use: Load before the first Git command that changes the index, the working tree, branches or history, and before pushing or opening a pull request.
 ---
 
 # Git workflow
 
-Do the Git step the user asked for and stop there. Commit or push only when the user asks, and commit on the current branch.
+Do the Git steps the request needs and no others. Commit or push only when the user asks, and commit on the current branch.
 
 ## Commits
 
 Read `git status` and `git diff`, then stage files by name, because `git add -A` also picks up build output, editor files and secrets. Read `git diff --cached` for credentials, `.env` files and generated files before committing.
 
 Follow the message style of `git log --oneline -15`. With no visible style, use `type(scope): description` in the imperative, at most 72 characters, and a body that says what changed and why.
+
+Write the message for a developer who was not in the session. It describes the problem and the change in terms of the product, and leaves out the user, what the user said, the session, review rounds and private paths. Commit with the identity the repository is configured with, and leave `--author` and the author variables alone.
 
 Give each logical change its own commit. `git add -p` waits for input that this environment cannot give, so to split one file, write the hunks of one change to a patch file and stage it with `git apply --cached <patch>`, which touches only the index.
 

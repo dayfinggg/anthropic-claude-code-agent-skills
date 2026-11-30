@@ -26,11 +26,11 @@ State which value or state is wrong, where it becomes wrong and why. The cause i
 
 - Fix the value where it becomes wrong, because a check where the symptom shows leaves the wrong value in the system.
 - Rerun the reproduction and see it pass. In a repository with tests, add one that fails without the fix.
-- Fix the same mistake in neighbouring code and its copies, and remove the logging and temporary code you added.
+- Fix the same mistake where the request covers it, report its copies elsewhere, and remove the logging and temporary code you added.
 
 ## Gotchas
 
-- A retry, a sleep or a broad catch hides the symptom and keeps the cause. Find the cause instead.
+- A retry, a sleep or a broad catch hides the symptom and keeps the cause.
 - A flaky test usually comes from shared state, timing or ordering. Run it alone and in a loop to tell which.
 - When two fixes in a row fail, the explanation is wrong, so return to the facts. Ask the user only when choosing between explanations needs knowledge only they have.
 - When the evidence shows that only an outside action can unblock a step, such as a missing permission or a service that is down, stop retrying it, finish the independent work and name the smallest action that resumes it.

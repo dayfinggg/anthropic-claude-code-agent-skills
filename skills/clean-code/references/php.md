@@ -17,7 +17,7 @@ Read the version from the `require` section of `composer.json` or `php --version
 
 ## Composer
 
-Commit `composer.lock` and run `composer install` in CI, and `composer install --no-dev --optimize-autoloader` on deploy. `composer update` changes versions, so keep it for a deliberate upgrade.
+Keep `composer.lock` in version control. CI runs `composer install`, and a deploy runs `composer install --no-dev --optimize-autoloader`. `composer update` changes versions, so keep it for a deliberate upgrade.
 
 ## Tools
 

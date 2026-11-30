@@ -4,7 +4,7 @@
 
 Set `permissions` at the top of the workflow to the least it needs, usually `contents: read`, and raise it per job, because without the key the token may get write access to the repository. Use OpenID Connect for a cloud provider that supports it, with a long-lived key in a secret as the fallback.
 
-Map `${{ secrets.NAME }}` into `env` for the one step that needs it. When a secret reaches a log, delete the log and replace the secret.
+Map `${{ secrets.NAME }}` into `env` for the one step that needs it. When a secret reaches a log, report it without repeating the value, and with the user's go-ahead delete the log and replace the secret.
 
 ## Actions and input
 

@@ -18,7 +18,7 @@ Make one transformation at a time, such as a rename, an extraction, a move or an
 
 ## Keep behaviour and structure apart
 
-Put the refactoring and the behaviour change into separate commits, structure first, so each diff has one reason. Leave formatting to the formatter, and reformat untouched code only in a commit of its own.
+Keep the refactoring and the behaviour change apart, and when the user asked for commits, put them into separate commits, structure first, so each diff has one reason. Leave formatting to the formatter, and leave untouched code unformatted unless the request covers it.
 
 ## Replace instead of rewrite
 

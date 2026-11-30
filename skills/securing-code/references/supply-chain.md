@@ -2,7 +2,7 @@
 
 ## Dependencies
 
-Confirm a new package's exact name against the official source, because a name one letter off or a public name matching an internal package installs someone else's code. Check its maintainers, its age and its install scripts. Commit the lockfile, install with the command that respects it, and treat an unexpected lockfile change as a finding.
+Confirm a new package's exact name against the official source, because a name one letter off or a public name matching an internal package installs someone else's code. Check its maintainers, its age and its install scripts. Keep the lockfile in version control, install with the command that respects it, and treat an unexpected lockfile change as a finding.
 
 Read each audit advisory before acting on it. A vulnerable function the project never calls ranks below a flaw in a path that takes input.
 

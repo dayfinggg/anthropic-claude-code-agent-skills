@@ -24,6 +24,7 @@ Only step 4 shows that the change does what was asked. When the project has no c
 ## Read the result
 
 - A command that printed an error and exited with success has failed.
+- A status read after a pipe belongs to the last command in it, such as `tail` or `grep`. Read the checked command's own exit status and its whole failure output.
 - A run that collected no tests, or a check that never started, verified nothing.
 - A subagent's report that it is done is a claim. Read the diff, output or source behind it and run the check yourself.
 - Before the final answer, match each requested outcome to evidence you observed, read the final diff, and remove edits the task did not need.

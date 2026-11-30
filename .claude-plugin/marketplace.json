@@ -1,12 +1,14 @@
 {
   "name": "vesper-sieve",
-  "owner": { "name": "dayfinggg" },
+  "owner": {
+    "name": "vesper-sieve"
+  },
   "description": "The vesper-sieve plugin for Claude Code.",
   "plugins": [
     {
       "name": "vesper-sieve",
       "source": "./",
-      "description": "Short working rules for Claude Code and tools that stay asleep until they are needed."
+      "description": "Working rules for Claude Code, seventeen skills for the steps of coding work, and tools that stay asleep until they are needed."
     }
   ]
 }
