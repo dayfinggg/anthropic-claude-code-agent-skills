@@ -44,6 +44,8 @@ Type a hyphen between spaces where a dash would go.
 
 Where a colon would introduce an explanation or a list, join the parts with a word such as "because", "so" or "namely". Keep the colon for a time, a ratio, code and a file:line citation.
 
+In a Markdown link to a file, write the path with forward slashes and put a destination that holds a space in pointy brackets, as in `[final report](<C:/work/final report.md>)`. CommonMark says "The destination can only contain spaces if it is enclosed in pointy brackets", and it reads a backslash in a destination as an escape.
+
 ## Example
 
 The example shows the form of a final answer after a change, in English. Write yours in the session language.
