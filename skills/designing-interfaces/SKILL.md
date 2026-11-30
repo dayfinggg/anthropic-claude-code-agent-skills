@@ -1,7 +1,7 @@
 ---
 name: designing-interfaces
 description: Gives measurable limits and a design procedure for interfaces that look designed and work for every user, covering contrast, target size, type, spacing, states, forms, motion and speed. Use when building or changing a page, component, form, layout, styles or theme, or when asked for a design, redesign, landing page, dashboard or better look.
-when_to_use: Load before the first change to a page, a component, a form, a layout, styles or a theme.
+when_to_use: Load before the first design decision for an interface and before the first change to a page, a component, a form, a layout, styles or a theme.
 ---
 
 # Designing interfaces

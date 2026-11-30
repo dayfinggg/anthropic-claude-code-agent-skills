@@ -1,7 +1,7 @@
 ---
 name: clean-code
 description: Gives design heuristics for functions and modules, plus per-language pitfalls and the tools that catch them, for Python, PHP, TypeScript, JavaScript, Bash or POSIX shell and PowerShell. Use when writing, changing or reviewing code or a script in these languages, or when asked for clean, readable or maintainable code.
-when_to_use: Use before the first edit of code or a script in one of these languages.
+when_to_use: Use before the first edit or review of code or a script in one of these languages.
 ---
 
 # Clean code

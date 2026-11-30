@@ -1,7 +1,7 @@
 ---
 name: shepherding-pull-requests
 description: Gives the steps for taking a pushed branch or pull request to green checks and answered review comments, reading the failing job's log, fixing the cause and replying to reviewers. Use after opening or updating a pull request, when a CI check fails or is pending, when review comments arrive, and when the user asks to get a branch or a pull request ready to merge.
-when_to_use: Use right after a push that opens or updates a pull request, and whenever the user mentions failing checks or review comments.
+when_to_use: Use right after a push that opens or updates a pull request, and before reading or acting on its checks or review comments.
 ---
 
 # Shepherding pull requests

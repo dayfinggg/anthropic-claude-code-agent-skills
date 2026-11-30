@@ -5,6 +5,7 @@ const TEXTS: Readonly<Record<string, string>> = {
   'work.md': '# Working rules\n\n## Facts and checks\n\nfacts rule',
   'writing.md': '## Final answer\n\nanswer rule',
   'agent.md': 'agent text',
+  'language.md': 'text for the user is in {language}',
 }
 const LISTING = [
   'Skills:',
@@ -21,6 +22,7 @@ const DESCRIPTION = 'first line\nIf on the default branch, branch first\nlast li
 
 function standForEngine(on: On): void {
   on('fs.read', (_, e) => ({ value: TEXTS[e.path.split('\\').join('/').split('/').at(-1) ?? ''] ?? '' }))
+  on('settings.read', () => ({ value: { language: 'russian' } }))
   on('tool.call', () => ({ result: {} }))
   on('tool.describe', (_, e) => ({ description: e.description }))
   on('prompt.attachment', (_, e) => ({ text: e.text }))
@@ -75,14 +77,16 @@ test('a subagent gets the agent text and the working rules, and an excluded type
   expect(fetcher.additionalContext).toEqual(['from another hook'])
 })
 
-test('every tool call runs as it is, and its result carries no added text', async ($, on) => {
+test('every tool call runs, and only a subagent result carries the language sentence', async ($, on) => {
   standForEngine(on)
 
   const agent = await $.tool.call({ tool: 'Agent', description: 'search', prompt: 'find it', subagent_type: 'Explore' })
   const edit = await $.tool.call({ tool: 'Edit', file_path: 'src/app.ts', old_string: 'a', new_string: 'b' })
+  const inside = await $.tool.call({ tool: 'SendMessage', to: 'agent-1', message: 'go on', agentId: 'agent-2' })
 
-  expect(agent).toEqual({ result: {} })
+  expect(agent).toEqual({ result: {}, context: ['text for the user is in russian'] })
   expect(edit).toEqual({ result: {} })
+  expect(inside).toEqual({ result: {} })
 })
 
 test('skills from other sources are listed by name only', async ($, on) => {
@@ -98,9 +102,11 @@ test('an excluded reminder reaches the model as nothing, and another attachment 
 
   const dropped = await $.prompt.attachment({ type: 'total_tokens_reminder', text: 'tokens left', origin: { kind: 'engine' } })
   const kept = await $.prompt.attachment({ type: 'date', text: 'today', origin: { kind: 'engine' } })
+  const fromHook = await $.prompt.attachment({ type: 'total_tokens_reminder', text: 'from a hook', origin: { kind: 'hook', event: 'PostToolUse' } })
 
   expect(dropped.text).toBeNull()
   expect(kept.text).toBe('today')
+  expect(fromHook.text).toBe('from a hook')
 })
 
 test('a sleeping tool is deferred, a loaded one is not, and another tool keeps its placement', async ($, on) => {

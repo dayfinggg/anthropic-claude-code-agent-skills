@@ -1,7 +1,7 @@
 ---
 name: securing-code
 description: Gives a method for finding, proving and fixing vulnerabilities, with the web and backend flaw classes that scanners and quick reviews miss. Use for a security review, audit or hardening, and when writing or changing code that handles input, auth, sessions, money, files, network calls, queries, templates, caches, queues or dependencies.
-when_to_use: Load before a security review and before the first edit of code that handles outside input, identity, money, files or dependencies.
+when_to_use: Load before a security review, audit or hardening step, and before the first edit of code in one of the areas the description names.
 ---
 
 # Securing code

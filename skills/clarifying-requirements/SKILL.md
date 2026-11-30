@@ -1,7 +1,7 @@
 ---
 name: clarifying-requirements
 description: Turns an open request into a short agreed specification with one round of questions. Use when the user asks for something new, such as a feature, page, app, report or integration, asks to plan, design or scope work, or leaves open what to build, its format, platform, audience or behaviour, or how to tell it is done.
-when_to_use: Use before the first edit or build step of a request for something new or open-ended.
+when_to_use: Use before settling the scope or the first design decision of a request for something new or open-ended, and before its first edit or build step.
 ---
 
 # Clarifying requirements

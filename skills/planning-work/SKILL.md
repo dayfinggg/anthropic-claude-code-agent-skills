@@ -1,7 +1,7 @@
 ---
 name: planning-work
 description: Turns a task of many steps into a short list of verifiable steps kept in a state file, so the work survives a long session, a compacted context and a handoff. Use when a task needs more than a few steps, touches several files or components, will run for a long time or unattended, or continues work from an earlier session.
-when_to_use: Use before the first edit of such a task, and first thing when resuming one.
+when_to_use: Use before the first step of such a task, and first thing when resuming one.
 ---
 
 # Planning work

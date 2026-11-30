@@ -12,7 +12,7 @@ Do the Git steps the request needs and no others. Commit or push only when the u
 
 Read `git status` and `git diff`, then stage files by name, because `git add -A` also picks up build output, editor files and secrets. Read `git diff --cached` for credentials, `.env` files and generated files before committing.
 
-Follow the message style of `git log --oneline -15`. With no visible style, use `type(scope): description` in the imperative, at most 72 characters, and a body that says what changed and why.
+Follow the message style of `git log --oneline -15` and say what changed and why. With no visible style, use `type(scope): description` in the imperative, at most 72 characters, and put the reason into the body.
 
 Write the message for a developer who was not in the session. It describes the problem and the change in terms of the product, and leaves out the user, what the user said, the session, review rounds and private paths. Commit with the identity the repository is configured with, and leave `--author` and the author variables alone.
 

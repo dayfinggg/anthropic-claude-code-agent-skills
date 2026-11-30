@@ -1,7 +1,7 @@
 ---
 name: exploring-codebases
 description: Gives a fast method for learning an unfamiliar repository or area before changing it, covering how it is built and run, its conventions, the code paths a change touches and what can be reused. Use before the first edit in a repository, package or module you have not read in this session, and when the user asks how a codebase or a feature works.
-when_to_use: Use before the first edit or design decision in code you have not read in this session.
+when_to_use: Use before the first edit or design decision in code you have not read in this session, and before explaining how a codebase or a feature works.
 ---
 
 # Exploring codebases

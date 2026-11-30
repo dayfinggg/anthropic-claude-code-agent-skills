@@ -1,7 +1,7 @@
 ---
 name: verifying-work
 description: Shows how to prove a change works, from the project's own checks to exercising the change the way the user meets it. Use after changing code, a script, configuration or a build, before calling a task done, fixed or working, and when the user asks to test, check or make sure something works.
-when_to_use: Use before the first check of a change, and at the latest before a commit, a deploy or the final answer.
+when_to_use: Use before the first check whose result you will report, also a baseline run or a check the user asked for, and at the latest before a commit, a deploy or the final answer.
 ---
 
 # Verifying work

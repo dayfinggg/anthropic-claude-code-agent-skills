@@ -1,7 +1,7 @@
 ---
 name: operating-infrastructure
 description: Gives safe procedures for servers and delivery, covering SSH sessions, deploys and rollbacks, Dockerfiles, Compose, GitHub Actions and other CI, systemd, nginx, cron, Kubernetes, Terraform and secrets. Use when running commands on a remote or production system, or changing a Dockerfile, pipeline, deploy script or server config.
-when_to_use: Load before the first command that reaches another machine through ssh, scp, rsync or a wrapper script, and before a deploy, rollback or server config change.
+when_to_use: Load before the first command that reaches another machine or a production system, before a deploy or rollback, and before the first edit of a Dockerfile, a pipeline, a deploy script or a server config.
 ---
 
 # Operating infrastructure

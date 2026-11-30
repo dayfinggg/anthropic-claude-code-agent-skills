@@ -3,6 +3,10 @@ import type { EngineInterface, PluginOptions, PromptComposeSection, Register } f
 const WORK = 'instructions/work.md'
 const WRITING = 'instructions/writing.md'
 const AGENT = 'instructions/agent.md'
+const LANGUAGE = 'instructions/language.md'
+const LANGUAGE_PLACEHOLDER = '{language}'
+const LANGUAGE_FALLBACK = "the language of the user's messages"
+const LANGUAGE_TOOLS: ReadonlySet<string> = new Set(['Agent', 'Task', 'SendMessage', 'TaskOutput'])
 const ENGINE = 'engine'
 const BARE = 'bare'
 const SKILL_LISTING = 'skill_listing'
@@ -39,6 +43,14 @@ export const register: Register = (on, options) => {
     return { ...described, description }
   })
 
+  on('tool.call', async ($, e, next) => {
+    const called = await next(e)
+
+    if (e.agentId !== undefined || called.deny !== undefined || !LANGUAGE_TOOLS.has(e.tool)) return called
+
+    return { ...called, context: [...(called.context ?? []), await languageSentence($)] }
+  })
+
   on('classic.SubagentStart', async ($, e, next) => {
     const started = await next(e)
 
@@ -50,13 +62,20 @@ export const register: Register = (on, options) => {
   })
 
   on('prompt.attachment', ($, e, next) => {
-    if (excludedReminders.has(e.type)) return { text: null }
+    if (e.origin.kind === ENGINE && excludedReminders.has(e.type)) return { text: null }
     if (e.type !== SKILL_LISTING) return next(e)
 
     const isDescribed = (skill: string): boolean => skill.startsWith(`${$.plugin.name}:`) || describedSkills.has(skill)
 
     return next({ ...e, text: withOtherSkillsByName(e.text, isDescribed) })
   })
+}
+
+async function languageSentence($: EngineInterface): Promise<string> {
+  const language = await $.settings.read({ key: 'language' })
+  const name = typeof language === 'string' && language.trim() !== '' ? language.trim() : LANGUAGE_FALLBACK
+
+  return (await readOwn($, LANGUAGE)).replace(LANGUAGE_PLACEHOLDER, name)
 }
 
 async function readOwn($: EngineInterface, path: string): Promise<string> {
@@ -67,7 +86,7 @@ function isExcluded(id: string, model: string, entries: ReadonlySet<string>): bo
   return [...entries].some(entry => {
     const [entryId, modelPart] = entry.split('@')
 
-    return entryId === id && (modelPart === undefined || model.includes(modelPart))
+    return entryId === id && (modelPart === undefined || modelPart === '' || model.includes(modelPart))
   })
 }
 

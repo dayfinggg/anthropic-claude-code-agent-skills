@@ -1,7 +1,7 @@
 ---
 name: designing-apis
 description: Gives rules for HTTP APIs and module interfaces that stay compatible and predictable, covering methods and status codes, error bodies, validation, pagination, safe retries, versioning and the contract file. Use when adding or changing an endpoint, a webhook, a request or response schema, a public function, a message format or an SDK surface, and when the user asks to design or review an API.
-when_to_use: Use before the first edit of a route, a handler signature, a schema or a public interface.
+when_to_use: Use before designing or reviewing an API, and before the first edit of a route, a handler signature, a schema or a public interface.
 ---
 
 # Designing APIs
