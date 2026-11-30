@@ -1,6 +1,6 @@
 ---
 name: researching-current-practice
-description: Confirms the current recommended way to do a task from primary pages read before work starts, covering versions, APIs, standards, terms and best practice. Use at the start of a task that builds, changes, chooses, compares or explains something, also when the user did not ask for a search and no other skill covers the topic.
+description: Confirms the current recommended way to do a task from primary pages read before work starts, covering versions, APIs, standards, terms and best practice. Use at the start of a task that builds, changes, chooses, compares or explains something, also when the user did not ask for a search and when another skill covers the topic too.
 when_to_use: Use before the first design decision, the first edit or the answer of such a task.
 ---
 

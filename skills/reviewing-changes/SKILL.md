@@ -1,6 +1,6 @@
 ---
 name: reviewing-changes
-description: Gives a method for reviewing a diff the way an independent reviewer would, covering design, behaviour, complexity, tests and weakened checks, with findings that are proven before they are reported. Use before calling a change of more than a few lines done, before a commit or a pull request, and when the user asks to review code, a diff, a branch or a pull request.
+description: Gives a method for reviewing a diff the way an independent reviewer would, covering design, behaviour, complexity, tests and weakened checks, with findings that are proven before they are reported. Use before calling a change done, also a small one, before a commit or a pull request, and when the user asks to review code, a diff, a branch or a pull request.
 when_to_use: Use after the last edit of a change and before the commit, the pull request or the final answer, and before any review of someone else's change.
 ---
 
@@ -10,7 +10,7 @@ A change passes review when it definitely improves the health of the code and do
 
 ## Read the change as a stranger
 
-Read the request or the issue first, then the whole diff against its base with `git diff`, every line, and the code around each hunk. Judge what the diff does, since the next reader will not have the plan behind it. For a change of more than a few files, give the diff and the request to a fresh subagent that did not write the code and ask it for findings only.
+Read the request or the issue first, then the whole diff against its base with `git diff`, every line, and the code around each hunk. Judge what the diff does, since the next reader will not have the plan behind it.
 
 ## Look in this order
 
